@@ -1,0 +1,52 @@
+query ListAllPosts @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  posts(orderBy: [{ createdAt: DESC }], limit: 50) {
+    id
+    title
+    content
+    createdAt
+    isPublic
+    tags
+    author {
+      id
+      username
+      displayName
+      profilePictureUrl
+    }
+  }
+}
+
+query GetMyProfile @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user(key: { id_expr: "auth.uid" }) {
+    id
+    username
+    email
+    displayName
+    bio
+    profilePictureUrl
+    investorType
+    createdAt
+  }
+}
+
+mutation CreateNewPost($title: String!, $content: String!, $isPublic: Boolean, $tags: [String!]) @auth(level: USER) {
+  post_insert(
+    data: {
+      title: $title
+      content: $content
+      isPublic: $isPublic
+      tags: $tags
+      authorId_expr: "auth.uid"
+      createdAt_expr: "request.time"
+    }
+  )
+}
+
+mutation FollowTopic($topicId: UUID!) @auth(level: USER) {
+  topicFollow_insert(
+    data: {
+      followerId_expr: "auth.uid"
+      followedTopicId: $topicId
+      createdAt_expr: "request.time"
+    }
+  )
+}

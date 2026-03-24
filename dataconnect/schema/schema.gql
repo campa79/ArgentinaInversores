@@ -1,0 +1,43 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  bio: String
+  profilePictureUrl: String
+  investorType: String
+}
+
+type Post @table {
+  title: String!
+  content: String!
+  createdAt: Timestamp!
+  tags: [String]
+  isPublic: Boolean
+  author: User
+}
+
+type Comment @table {
+  content: String!
+  createdAt: Timestamp!
+  author: User
+  post: Post
+}
+
+type Topic @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type UserFollow @table(key: ["follower", "followedUser"]) {
+  follower: User!
+  followedUser: User!
+  createdAt: Timestamp!
+}
+
+type TopicFollow @table(key: ["follower", "followedTopic"]) {
+  follower: User!
+  followedTopic: Topic!
+  createdAt: Timestamp!
+}

@@ -1,0 +1,98 @@
+mutation SeedDatabase @transaction @auth(level: PUBLIC, insecureReason: "This is seed data and is safe to expose to the public.") {
+  user_insertMany(data: [
+    {
+      id: "782f9b8c-5a6b-4e0d-b2a8-8e6c7d5a4b3c",
+      username: "juanperez",
+      email: "juan.perez@example.com",
+      createdAt: "2023-01-15T10:00:00Z",
+      displayName: "Juan Perez",
+      bio: "An enthusiastic investor.",
+      profilePictureUrl: "https://example.com/juan.jpg",
+      investorType: "Retail"
+    },
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      username: "marialopez",
+      email: "maria.lopez@example.com",
+      createdAt: "2023-02-20T11:30:00Z",
+      displayName: "Maria Lopez",
+      bio: "Experienced in real estate.",
+      profilePictureUrl: "https://example.com/maria.jpg",
+      investorType: "Institutional"
+    }
+  ])
+  topic_insertMany(data: [
+    {
+      id: "b2a88e6c-7d5a-4b3c-782f-9b8c5a6b4e0d",
+      name: "Tecnología",
+      createdAt: "2023-03-01T09:00:00Z",
+      description: "Noticias y análisis sobre el sector tecnológico."
+    },
+    {
+      id: "d4e5f678-9012-3456-abcdef7890a1b2c3",
+      name: "Finanzas Personales",
+      createdAt: "2023-03-05T14:15:00Z",
+      description: "Consejos para gestionar tus finanzas."
+    }
+  ])
+  post_insertMany(data: [
+    {
+      id: "c3d4e5f6-7890-1234-5678-90abcdefa1b2",
+      title: "El futuro de la IA en la inversión",
+      content: "Un análisis profundo sobre cómo la inteligencia artificial está transformando el mundo de las finanzas.",
+      createdAt: "2023-04-10T16:00:00Z",
+      tags: ["IA", "Inversión", "Tecnología"],
+      isPublic: true,
+      authorId: "782f9b8c-5a6b-4e0d-b2a8-8e6c7d5a4b3c"
+    },
+    {
+      id: "e5f67890-1234-5678-90abcdefa1b2c3d4",
+      title: "Estrategias de ahorro para jóvenes inversores",
+      content: "Guía completa para empezar a ahorrar e invertir desde temprano.",
+      createdAt: "2023-04-12T10:00:00Z",
+      tags: ["Ahorro", "Inversión", "Jóvenes"],
+      isPublic: true,
+      authorId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+    }
+  ])
+  comment_insertMany(data: [
+    {
+      id: "f67890ab-cdef-1234-5678-90abcdefa1b2c3",
+      content: "Muy buen artículo, me ha sido de gran ayuda.",
+      createdAt: "2023-04-11T11:00:00Z",
+      authorId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      postId: "c3d4e5f6-7890-1234-5678-90abcdefa1b2"
+    },
+    {
+      id: "890abcde-f123-4567-8901-234567abcdef01",
+      content: "Interesante perspectiva sobre la IA.",
+      createdAt: "2023-04-11T13:00:00Z",
+      authorId: "782f9b8c-5a6b-4e0d-b2a8-8e6c7d5a4b3c",
+      postId: "c3d4e5f6-7890-1234-5678-90abcdefa1b2"
+    }
+  ])
+  topicFollow_insertMany(data: [
+    {
+      followerId: "782f9b8c-5a6b-4e0d-b2a8-8e6c7d5a4b3c",
+      followedTopicId: "b2a88e6c-7d5a-4b3c-782f-9b8c5a6b4e0d",
+      createdAt: "2023-03-10T08:00:00Z"
+    },
+    {
+      followerId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      followedTopicId: "d4e5f678-9012-3456-abcdef7890a1b2c3",
+      createdAt: "2023-03-12T09:00:00Z"
+    }
+  ])
+  userFollow_insertMany(data: [
+    {
+      followerId: "782f9b8c-5a6b-4e0d-b2a8-8e6c7d5a4b3c",
+      followedUserId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-02-25T07:00:00Z"
+    },
+    {
+      followerId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      followedUserId: "782f9b8c-5a6b-4e0d-b2a8-8e6c7d5a4b3c",
+      createdAt: "2023-02-26T07:30:00Z"
+    }
+  ])
+}
